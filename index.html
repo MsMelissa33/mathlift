@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Mathematics tutorials for Senior High School and Higher Education: videos, notes, games, and worksheets."
+    />
+    <meta name="theme-color" content="#fffaf5" />
+    <meta property="og:title" content="MathLift — Math Tutorials" />
+    <meta
+      property="og:description"
+      content="Senior High School to Higher Education math tutorials: videos, notes, games, and printable worksheets."
+    />
+    <meta property="og:type" content="website" />
+    <title>MathLift | Senior High + Higher Ed</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#home">Skip to content</a>
+
+    <header class="site-header" role="banner">
+      <div class="header-inner">
+        <div class="brand" aria-label="MathLift">
+          <div class="brand-mark" aria-hidden="true">
+            <span class="mark-sigma">∑</span>
+            <span class="mark-dot"></span>
+          </div>
+          <div class="brand-text">
+            <div class="brand-name">MathLift</div>
+            <div class="brand-tag">Senior High + Higher Education</div>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Primary">
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+            Menu
+          </button>
+          <div id="nav-links" class="nav-links">
+            <a class="nav-link is-active" href="#home" data-nav="home">Home</a>
+            <a class="nav-link" href="#about" data-nav="about">About</a>
+            <a class="nav-link" href="#topics" data-nav="topics">Topics</a>
+            <a class="nav-link" href="#videos" data-nav="videos">Videos</a>
+            <a class="nav-link" href="#notes" data-nav="notes">Notes</a>
+            <a class="nav-link" href="#worksheets" data-nav="worksheets">Worksheets</a>
+            <a class="nav-link" href="#formulas" data-nav="formulas">Formulas</a>
+            <a class="nav-link" href="#games" data-nav="games">Games</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main" id="main">
+      <button class="top-ticker" id="trivia-bar" type="button" aria-label="Did you know (click for a new trivia)">
+        <div class="ticker-inner">
+          <span class="ticker-label">Did you know…</span>
+          <div class="ticker-marquee" aria-hidden="true">
+            <span class="ticker-run" id="ticker-text"></span>
+          </div>
+          <span class="ticker-cta">Click to change</span>
+        </div>
+      </button>
+
+      <aside class="quicktools" aria-label="Quick tools">
+        <button
+          class="quicktools-toggle"
+          id="quicktools-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="quicktools-panel"
+        >
+          Quick Tools
+        </button>
+        <div class="quicktools-panel" id="quicktools-panel" hidden>
+          <div class="float-card">
+            <label class="field" style="margin-top: 2px;">
+              <span class="field-label">Jump by branch</span>
+              <select id="float-branch" class="input"></select>
+            </label>
+            <div class="float-actions">
+              <button class="float-btn" type="button" data-float-jump="topics">Topics</button>
+              <button class="float-btn" type="button" data-float-jump="formulas">Formulas</button>
+              <button class="float-btn" type="button" data-float-jump="news">Math news</button>
+            </div>
+            <a class="float-support" href="https://buymeacoffee.com/coffeebreak1" target="_blank" rel="noreferrer">
+              Support me → buymeacoffee.com/coffeebreak1
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <section id="home" class="section section-hero" data-section="home" tabindex="-1">
+        <div class="container">
+          <div class="hero">
+            <div class="hero-copy">
+              <p class="eyebrow">Learn fast. Understand deeply.</p>
+              <h1 class="hero-title">
+                Mathematics tutorials for <span class="hero-accent">Senior High</span> and
+                <span class="hero-accent">Higher Ed</span>
+              </h1>
+              <p class="hero-subtitle">
+                Pick a format that matches your brain today: concise video lessons, clean notes, quick
+                games, and printable worksheets.
+              </p>
+              <div class="finder reveal" role="search" aria-label="Lesson finder">
+                <label class="field">
+                  <span class="field-label">Find a lesson</span>
+                  <input
+                    id="lesson-search"
+                    class="input"
+                    placeholder="Search: algebra, calculus, statistics, linear algebra, proofs…"
+                    autocomplete="off"
+                  />
+                </label>
+                <div id="lesson-results" class="finder-results" aria-live="polite"></div>
+              </div>
+              <div class="hero-cta">
+                <a class="btn btn-primary" href="#videos">Start with Videos</a>
+                <a class="btn btn-ghost" href="#worksheets">Generate a Worksheet</a>
+              </div>
+              <div class="hero-metrics" role="list" aria-label="Highlights">
+                <div class="metric" role="listitem">
+                  <div class="metric-k">Senior High</div>
+                  <div class="metric-v">Functions • Trig • Probability</div>
+                </div>
+                <div class="metric" role="listitem">
+                  <div class="metric-k">Higher Ed</div>
+                  <div class="metric-v">Calculus • Linear Algebra • Discrete</div>
+                </div>
+                <div class="metric" role="listitem">
+                  <div class="metric-k">Study Modes</div>
+                  <div class="metric-v">Video • Notes • Games • Worksheets</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-panel" aria-label="Quick practice">
+              <div class="panel-card reveal">
+                <div class="panel-title">Quick Practice</div>
+                <div class="panel-subtitle">Warm up in 60 seconds.</div>
+                <div class="panel-problem" id="quick-problem" aria-live="polite"></div>
+                <div class="panel-row">
+                  <label class="field">
+                    <span class="field-label">Your answer</span>
+                    <input id="quick-answer" class="input" inputmode="numeric" autocomplete="off" />
+                  </label>
+                </div>
+                <div class="panel-actions">
+                  <button class="btn btn-primary" id="quick-check" type="button">Check</button>
+                  <button class="btn btn-ghost" id="quick-new" type="button">New</button>
+                </div>
+                <div class="panel-feedback" id="quick-feedback" aria-live="polite"></div>
+              </div>
+
+              <div class="panel-card panel-tip reveal">
+                <div class="panel-title">Study Tip</div>
+                <div class="panel-subtitle">
+                  Small loops beat long marathons: 15 minutes notes → 5 minutes problems → repeat.
+                </div>
+                <a class="panel-link" href="#notes">Open Notes →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="videos" class="section" data-section="videos" tabindex="-1">
+        <div class="container">
+          <div class="section-head">
+            <h2>Videos</h2>
+            <p>Short lessons. Clear worked examples. Use as a guided path or pick a topic.</p>
+          </div>
+
+          <div class="grid grid-3">
+            <article class="card reveal">
+              <div class="card-top">
+                <div class="pill">Senior High</div>
+                <h3 class="card-title">Functions & Graphs</h3>
+                <p class="card-desc">Transformations, inverses, and reading information from graphs.</p>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-small" type="button" data-open="video" data-topic="functions">
+                  View playlist
+                </button>
+              </div>
+            </article>
+
+            <article class="card reveal">
+              <div class="card-top">
+                <div class="pill">Senior High</div>
+                <h3 class="card-title">Trigonometry</h3>
+                <p class="card-desc">Identities, equations, and unit-circle reasoning (not memorising).</p>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-small" type="button" data-open="video" data-topic="trig">
+                  View playlist
+                </button>
+              </div>
+            </article>
+
+            <article class="card reveal">
+              <div class="card-top">
+                <div class="pill">Higher Ed</div>
+                <h3 class="card-title">Calculus I</h3>
+                <p class="card-desc">Limits, derivatives, and the “why” behind rules.</p>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-small" type="button" data-open="video" data-topic="calculus1">
+                  View playlist
+                </button>
+              </div>
+            </article>
+
+            <article class="card reveal">
+              <div class="card-top">
+                <div class="pill">Senior High</div>
+                <h3 class="card-title">Statistics & Probability</h3>
+                <p class="card-desc">Counting, conditional probability, and distributions.</p>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-small" type="button" data-open="video" data-topic="statistics">
+                  View playlist
+                </button>
+              </div>
+            </article>
+
+            <article class="card reveal">
+              <div class="card-top">
+                <div class="pill">Higher Ed</div>
+                <h3 class="card-title">Linear Algebra</h3>
+                <p class="card-desc">Vectors, matrices, systems, and determinants.</p>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-small" type="button" data-open="video" data-topic="linearAlgebra">
+                  View playlist
+                </button>
+              </div>
+            </article>
+
+            <article class="card reveal">
+              <div class="card-top">
+                <div class="pill">Higher Ed</div>
+                <h3 class="card-title">Discrete Math</h3>
+                <p class="card-desc">Proof basics, modular arithmetic, and graphs.</p>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-small" type="button" data-open="video" data-topic="discrete">
+                  View playlist
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <div class="callout reveal" role="note" aria-label="Video note">
+            <div class="callout-title">Tip</div>
+            <div class="callout-body">
+              Add and manage your own YouTube lessons below (saved in this browser). You can still
+              hard-code defaults in <span class="mono">app.js</span> (search for
+              <span class="mono">VIDEO_LIBRARY</span>).
+            </div>
+          </div>
+
+          <div class="grid grid-3" style="margin-top: 14px;">
+            <article class="card reveal">
+              <div class="card-top">
+                <div class="pill">Favorites</div>
+                <h3 class="card-title">The Organic Chemistry Tutor</h3>
+                <p class="card-desc">Clear, step-by-step math tutorials (algebra → calculus → stats).</p>
+              </div>
+              <div class="card-actions">
+                <a class="btn btn-small" href="https://www.youtube.com/@TheOrganicChemistryTutor" target="_blank" rel="noreferrer">Open channel</a>
+              </div>
+            </article>
+            <article class="card reveal">
+              <div class="card-top">
+                <div class="pill">Favorites</div>
+                <h3 class="card-title">Eddie Woo</h3>
+                <p class="card-desc">Engaging explanations with strong problem-solving habits.</p>
+              </div>
+              <div class="card-actions">
+                <a class="btn btn-small" href="https://www.youtube.com/@misterwootube" target="_blank" rel="noreferrer">Open channel</a>
+              </div>
+            </article>
+            <article class="card reveal">
+              <div class="card-top">
+                <div class="pill">Favorites</div>
+                <h3 class="card-title">Math with Mr. J</h3>
+                <p class="card-desc">Friendly lessons for core skills and confidence.</p>
+              </div>
+              <div class="card-actions">
+                <a class="btn btn-small" href="https://www.youtube.com/@MathwithMrJ" target="_blank" rel="noreferrer">Open channel</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="callout reveal" role="note" aria-label="More channels">
+            <div class="callout-title">More great math channels</div>
+            <div class="callout-body">
+              Khan Academy • 3Blue1Brown • Professor Leonard • PatrickJMT • MIT OpenCourseWare • The Math Sorcerer
+            </div>
+          </div>
+
+          <div class="grid grid-2" style="margin-top: 16px;">
+            <article class="card reveal">
+              <div class="card-top">
+                <div class="pill">Add video</div>
+                <h3 class="card-title">Link your YouTube lesson</h3>
+                <p class="card-desc">
+                  Paste a YouTube <span class="mono">video</span> or <span class="mono">playlist</span>
+                  link to embed it here. No upload needed.
+                </p>
+              </div>
+              <form class="form" id="video-add-form">
+                <label class="field">
+                  <span class="field-label">Title</span>
+                  <input id="video-title" class="input" placeholder="e.g. Derivatives: product rule" required />
+                </label>
+                <label class="field">
+                  <span class="field-label">YouTube URL</span>
+                  <input
+                    id="video-url"
+                    class="input"
+                    placeholder="https://www.youtube.com/watch?v=... or ...?list=..."
+                    required
+                  />
+                </label>
+                <div class="form-row">
+                  <label class="field">
+                    <span class="field-label">Level</span>
+                    <select id="video-level" class="input">
+                      <option value="g12">Senior High</option>
+                      <option value="he">Higher Ed</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span class="field-label">Branch</span>
+                    <select id="video-branch" class="input"></select>
+                  </label>
+                </div>
+                <div class="card-actions">
+                  <button class="btn btn-primary" type="submit">Add to library</button>
+                  <button class="btn btn-ghost" id="video-clear" type="button">Clear</button>
+                </div>
+                <div class="panel-feedback" id="video-add-feedback" aria-live="polite"></div>
+              </form>
+            </article>
+
+            <article class="card reveal">
+              <div class="card-top">
+                <div class="pill">Library</div>
+                <h3 class="card-title">Your video library</h3>
+                <p class="card-desc">Searchable list of the lessons you’ve added on this device.</p>
+              </div>
+              <label class="field field-inline">
+                <span class="field-label">Search</span>
+                <input id="video-search" class="input" placeholder="Search your videos…" />
+              </label>
+              <div id="video-user-list" class="video-user-list" aria-live="polite"></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="notes" class="section" data-section="notes" tabindex="-1">
+        <div class="container">
+          <div class="section-head">
+            <h2>Notes</h2>
+            <p>
+              Clean summaries with examples. Use the filters to find Senior High or Higher Ed notes.
+            </p>
+          </div>
+
+          <div class="toolbar reveal" role="region" aria-label="Notes toolbar">
+            <div class="segmented" role="tablist" aria-label="Level filter">
+              <button class="seg-btn is-active" type="button" role="tab" aria-selected="true" data-level="all">
+                All
+              </button>
+              <button class="seg-btn" type="button" role="tab" aria-selected="false" data-level="g12">
+                Senior High
+              </button>
+              <button class="seg-btn" type="button" role="tab" aria-selected="false" data-level="he">
+                Higher Ed
+              </button>
+            </div>
+            <label class="field field-inline">
+              <span class="field-label">Search</span>
+              <input id="notes-search" class="input" placeholder="e.g. quadratic, vectors, limits…" />
+            </label>
+          </div>
+
+          <div id="notes-grid" class="grid grid-3"></div>
+        </div>
+      </section>
+
+      <section id="games" class="section" data-section="games" tabindex="-1">
+        <div class="container">
+          <div class="section-head">
+            <h2>Games</h2>
+            <p>Play to practice. Speed + accuracy builds fluency.</p>
+          </div>
+
+          <div class="grid grid-2">
+            <article class="card reveal">
+              <div class="card-top">
+                <div class="pill">Recommended</div>
+                <h3 class="card-title">Brilliant</h3>
+                <p class="card-desc">
+                  If you love the Brilliant app style, use it for interactive lesson-style problem solving.
+                  This is a recommendation link.
+                </p>
+              </div>
+              <div class="card-actions">
+                <a class="btn btn-small btn-primary" href="https://brilliant.org/" target="_blank" rel="noreferrer">Open Brilliant</a>
+                <a class="btn btn-small btn-ghost" href="#topics">Pick a topic first</a>
+              </div>
+            </article>
+
+            <article class="card reveal">
+              <div class="card-top">
+                <div class="pill">Game</div>
+                <h3 class="card-title">Equation Sprint</h3>
+                <p class="card-desc">
+                  Solve quick equations for points. Choose Grade 12 or Higher Ed difficulty.
+                </p>
+              </div>
+
+              <div class="game">
+                <div class="game-row">
+                  <label class="field field-inline">
+                    <span class="field-label">Mode</span>
+                    <select id="game-mode" class="input">
+                      <option value="g12">Grade 12</option>
+                      <option value="he">Higher Ed</option>
+                    </select>
+                  </label>
+                  <div class="game-stats" aria-live="polite">
+                    <span class="stat">Time: <span id="game-time">60</span>s</span>
+                    <span class="stat">Score: <span id="game-score">0</span></span>
+                  </div>
+                </div>
+
+                <div class="game-problem" id="game-problem" aria-live="polite"></div>
+                <div class="game-row">
+                  <label class="field">
+                    <span class="field-label">Answer</span>
+                    <input id="game-answer" class="input" autocomplete="off" />
+                  </label>
+                  <div class="game-actions">
+                    <button id="game-start" class="btn btn-primary" type="button">Start</button>
+                    <button id="game-submit" class="btn btn-ghost" type="button" disabled>Submit</button>
+                  </div>
+                </div>
+                <div class="panel-feedback" id="game-feedback" aria-live="polite"></div>
+              </div>
+            </article>
+
+            <article class="card reveal">
+              <div class="card-top">
+                <div class="pill">Micro-drill</div>
+                <h3 class="card-title">Identity Builder</h3>
+                <p class="card-desc">Reveal steps for a trig identity (train the method, not memory).</p>
+              </div>
+              <div class="steps">
+                <div class="steps-title">Prove: <span class="mono">1 − cos²x = sin²x</span></div>
+                <ol class="steps-list" id="identity-steps">
+                  <li class="step is-hidden">Start with the Pythagorean identity: <span class="mono">sin²x + cos²x = 1</span></li>
+                  <li class="step is-hidden">Subtract <span class="mono">cos²x</span> from both sides.</li>
+                  <li class="step is-hidden">You get: <span class="mono">sin²x = 1 − cos²x</span></li>
+                  <li class="step is-hidden">Reorder: <span class="mono">1 − cos²x = sin²x</span> ✓</li>
+                </ol>
+                <div class="card-actions">
+                  <button class="btn btn-small" id="identity-next" type="button">Reveal next step</button>
+                  <button class="btn btn-small btn-ghost" id="identity-reset" type="button">Reset</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="worksheets" class="section" data-section="worksheets" tabindex="-1">
+        <div class="container">
+          <div class="section-head">
+            <h2>Worksheets</h2>
+            <p>Generate a printable worksheet. Answer key included (toggle on/off).</p>
+          </div>
+
+          <div class="worksheet reveal">
+            <div class="worksheet-controls">
+              <label class="field field-inline">
+                <span class="field-label">Level</span>
+                <select id="ws-level" class="input">
+                  <option value="g12">Grade 12</option>
+                  <option value="he">Higher Ed</option>
+                </select>
+              </label>
+              <label class="field field-inline">
+                <span class="field-label">Topic</span>
+                <select id="ws-topic" class="input"></select>
+              </label>
+              <label class="field field-inline">
+                <span class="field-label">Questions</span>
+                <input id="ws-count" class="input" type="number" min="5" max="30" value="12" />
+              </label>
+              <label class="field field-inline">
+                <span class="field-label">Show answers</span>
+                <select id="ws-answers" class="input">
+                  <option value="hide">Hide</option>
+                  <option value="show">Show</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="worksheet-actions">
+              <button id="ws-generate" class="btn btn-primary" type="button">Generate</button>
+              <button id="ws-print" class="btn btn-ghost" type="button">Print</button>
+            </div>
+
+            <div class="worksheet-paper" id="ws-paper" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="topics" class="section" data-section="topics" tabindex="-1">
+        <div class="container">
+          <div class="section-head">
+            <h2>Topics</h2>
+            <p>
+              Use the finder to filter across branches (Senior High → Higher Ed). Open a topic to
+              jump to notes, videos, games, or worksheets.
+            </p>
+          </div>
+
+          <div class="callout reveal" id="news" role="region" aria-label="Recent math news">
+            <div class="callout-title">Recent Math News</div>
+            <div class="callout-body">
+              <div id="news-list">Loading…</div>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <article class="card reveal">
+              <div class="card-top">
+                <div class="pill">Senior High</div>
+                <h3 class="card-title">Core Topics</h3>
+                <p class="card-desc">Build exam confidence with these high-impact areas.</p>
+              </div>
+              <div class="chips">
+                <button class="chip" type="button" data-topic-jump="quadratics">Quadratics</button>
+                <button class="chip" type="button" data-topic-jump="functions">Functions</button>
+                <button class="chip" type="button" data-topic-jump="trig">Trigonometry</button>
+                <button class="chip" type="button" data-topic-jump="probability">Probability</button>
+              </div>
+            </article>
+
+            <article class="card reveal">
+              <div class="card-top">
+                <div class="pill">Higher Ed</div>
+                <h3 class="card-title">First-Year Essentials</h3>
+                <p class="card-desc">The building blocks most STEM courses expect.</p>
+              </div>
+              <div class="chips">
+                <button class="chip" type="button" data-topic-jump="limits">Limits</button>
+                <button class="chip" type="button" data-topic-jump="derivatives">Derivatives</button>
+                <button class="chip" type="button" data-topic-jump="integrals">Integrals</button>
+                <button class="chip" type="button" data-topic-jump="linear-algebra">Linear Algebra</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="toolbar reveal" style="margin-top: 18px;" role="region" aria-label="Topics finder">
+            <label class="field field-inline">
+              <span class="field-label">Search</span>
+              <input id="topics-search" class="input" placeholder="Search topics… (e.g. matrices, proofs, stats)" />
+            </label>
+            <label class="field field-inline">
+              <span class="field-label">Level</span>
+              <select id="topics-level" class="input">
+                <option value="all">All</option>
+                <option value="g12">Senior High</option>
+                <option value="he">Higher Ed</option>
+              </select>
+            </label>
+            <label class="field field-inline">
+              <span class="field-label">Branch</span>
+              <select id="topics-branch" class="input"></select>
+            </label>
+            <label class="field field-inline">
+              <span class="field-label">Format</span>
+              <select id="topics-format" class="input">
+                <option value="all">All</option>
+                <option value="videos">Videos</option>
+                <option value="notes">Notes</option>
+                <option value="worksheets">Worksheets</option>
+                <option value="games">Games</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="chips reveal" id="branch-chips" aria-label="Quick branch filters" style="margin-top: 12px;"></div>
+
+          <div id="topics-grid" class="grid grid-3" style="margin-top: 14px;"></div>
+        </div>
+      </section>
+
+      <section id="formulas" class="section" data-section="formulas" tabindex="-1">
+        <div class="container">
+          <div class="section-head">
+            <h2>Formulas</h2>
+            <p>Searchable formula sheet by branch. Use it while solving Notes and Worksheets.</p>
+          </div>
+
+          <div class="toolbar reveal" role="region" aria-label="Formulas toolbar">
+            <label class="field field-inline">
+              <span class="field-label">Search</span>
+              <input id="formula-search" class="input" placeholder="Search formulas… (e.g. quadratic, derivative, variance)" />
+            </label>
+            <label class="field field-inline">
+              <span class="field-label">Branch</span>
+              <select id="formula-branch" class="input"></select>
+            </label>
+          </div>
+
+          <div id="formula-grid" class="grid grid-3"></div>
+        </div>
+      </section>
+
+      <section id="about" class="section section-about" data-section="about" tabindex="-1">
+        <div class="container">
+          <div class="section-head">
+            <h2>About</h2>
+            <p>
+              MathLift is a focused math hub: videos, full lecture notes, formulas, printable worksheets,
+              and short practice games — built for Senior High to Higher Education.
+            </p>
+          </div>
+
+          <div class="grid grid-2">
+            <article class="card reveal">
+              <div class="card-top">
+                <div class="pill">Author</div>
+                <h3 class="card-title">Hi, I’m Melissa O. Santañez</h3>
+                <p class="card-desc">
+                  I created MathLift as a simple, professional math-only site for clear explanations,
+                  practice, and fast lookup. You’ll find topic-based notes, searchable formulas, and
+                  curated video resources you can expand anytime.
+                </p>
+              </div>
+              <div class="card-actions">
+                <a class="btn btn-small" href="#topics">Explore topics</a>
+                <a class="btn btn-small btn-ghost" href="https://buymeacoffee.com/coffeebreak1" target="_blank" rel="noreferrer">
+                  Support this project
+                </a>
+              </div>
+            </article>
+            <article class="card reveal">
+              <div class="card-top">
+                <div class="pill">What’s inside</div>
+                <h3 class="card-title">What you can do here</h3>
+                <p class="card-desc">
+                  Find lessons quickly, open full lecture notes, jump to formulas, generate and print
+                  worksheets with answers, and practice with mini-games. Videos are curated and you can
+                  add your own YouTube lessons.
+                </p>
+              </div>
+              <div class="card-actions">
+                <a class="btn btn-small" href="#videos">Open Videos</a>
+                <a class="btn btn-small btn-ghost" href="#formulas">Open Formulas</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+      <div class="container footer-inner">
+        <div class="footer-left">
+          <div class="footer-brand">MathLift</div>
+          <div class="footer-small">© 2026 Melissa O. Santañez. All rights reserved.</div>
+        </div>
+        <div class="footer-right">
+          <a class="footer-link" href="#topics">Topics</a>
+          <a class="footer-link" href="#videos">Videos</a>
+          <a class="footer-link" href="#notes">Notes</a>
+          <a class="footer-link" href="#worksheets">Worksheets</a>
+          <a class="footer-link" href="#formulas">Formulas</a>
+          <a class="footer-link" href="#games">Games</a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="modal" id="modal" aria-hidden="true">
+      <div class="modal-backdrop" data-modal-close></div>
+      <div class="modal-dialog" role="dialog" aria-modal="true" aria-label="Content dialog">
+        <div class="modal-head">
+          <div class="modal-title" id="modal-title">Playlist</div>
+          <button class="icon-btn" type="button" data-modal-close aria-label="Close">
+            ✕
+          </button>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
+      </div>
+    </div>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>

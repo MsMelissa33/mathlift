@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MathLift">
+  <defs>
+    <linearGradient id="g" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#14b8c4" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#14b8c4" stop-opacity="0.06"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="18" fill="url(#g)" stroke="#14b8c4" stroke-opacity="0.26"/>
+  <text x="32" y="39" text-anchor="middle" font-size="28" font-family="Georgia, serif" fill="#0f8ea0">∑</text>
+  <circle cx="46" cy="18" r="6" fill="#ff7a90"/>
+</svg>
